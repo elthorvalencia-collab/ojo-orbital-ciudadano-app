@@ -16,3 +16,4 @@
 
 Arte de portada/secciones: ilustración fotorrealista original © 2026 Héctor
 Valencia (no es fotografía real de la estación sobre Tampico).
+| Supabase compartido (consentidogs) | Casos compartidos, liga, presencia, configuración | Servidor propio de Héctor, tablas ojo_* | Solo funciones validadas; zona aproximada, sin datos personales; dueño ve totales con PIN. |

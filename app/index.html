@@ -98,7 +98,7 @@ footer{color:var(--mut);text-align:center;font-size:.86rem;padding:26px 10px 6px
 <div id="bg" aria-hidden="true"></div><canvas id="stars" aria-hidden="true"></canvas>
 <header class="top">
   <button class="pillbtn" id="btnBack" aria-label="Volver">‹ Volver</button>
-  <div class="ttl"><b>🛰️ OJO ORBITAL CIUDADANO</b><span>El observatorio orbital del barrio · v1.2 GRATIS</span></div>
+  <div class="ttl"><b>🛰️ OJO ORBITAL CIUDADANO</b><span>El observatorio orbital del barrio · v1.3 GRATIS</span></div>
   <button class="pillbtn gold" data-go="dueno">👑 Dueño</button>
 </header>
 <main id="main">
@@ -147,7 +147,7 @@ footer{color:var(--mut);text-align:center;font-size:.86rem;padding:26px 10px 6px
   </div>
 </section>
 <div id="screens"></div>
-<footer>© 2026 Héctor Valencia · Ojo Orbital Ciudadano v1.2 GRATIS<br>Datos públicos con fuente y crédito. Lo no confirmado va «por confirmar».<br><span id="footVer"></span></footer>
+<footer>© 2026 Héctor Valencia · Ojo Orbital Ciudadano v1.3 GRATIS<br>Datos públicos con fuente y crédito. Lo no confirmado va «por confirmar».<br><span id="footVer"></span></footer>
 </main>
 <nav class="bottom" aria-label="Menú principal">
   <button data-go="inicio" class="on"><span class="ic">🏠</span>Inicio</button>
@@ -161,12 +161,12 @@ footer{color:var(--mut);text-align:center;font-size:.86rem;padding:26px 10px 6px
 <script src="https://unpkg.com/satellite.js@5.0.0/dist/satellite.min.js"></script>
 <script>
 "use strict";
-/* ============ OJO ORBITAL CIUDADANO v1.2 GRATIS · servidor encendido — © 2026 Héctor Valencia ============ */
+/* ============ OJO ORBITAL CIUDADANO v1.3 GRATIS · servidor encendido — © 2026 Héctor Valencia ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem("ojo_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ojo_"+k,JSON.stringify(v))}catch(e){}}};
 const state={lat:22.2167,lon:-97.85,locName:"Tampico (por defecto)",weather:null,air:null,marine:null,sats:[],satrecs:{},planes:[],quakes:[],cases:LS.get("cases",[]),points:LS.get("points",0),stamps:LS.get("stamps",[]),missions:LS.get("missions",{}),cfg:{anuncio:(LS.get("cfg",{})||{}).anuncio||""},visits:LS.get("visits",0)+1,lang:LS.get("lang","es"),timeOffsetH:0,map:null,layers:{},markers:{},adopted:LS.get("adopted",null),star:LS.get("star",null),capsule:LS.get("capsule",null),forecastGame:LS.get("forecastGame",[]),horizon:LS.get("horizon",null)};
 LS.set("visits",state.visits);
-/* ---------- SERVIDOR COMPARTIDO v1.2 (tablas ojo_*) ----------
+/* ---------- SERVIDOR COMPARTIDO v1.3 (tablas ojo_*) ----------
    Mismo servidor Supabase ya existente de Héctor (consentidogs), tablas
    ojo_* propias: no se mezcla con ninguna otra app. La clave de abajo es
    la clave PUBLICABLE (va en la app, no es secreta): el servidor solo deja
@@ -232,6 +232,7 @@ barcos:"Barcos por señal pública AIS de receptores voluntarios (Open Waters). 
 radar:"Radar de lluvia RainViewer: últimas 2 horas en pasos de 10 minutos, uso personal/comunitario con crédito. No es pronóstico.",
 sismos:"Sismos del Servicio Geológico de EE. UU. (USGS), dominio público, feed actualizado cada minuto. En México la referencia oficial es el Servicio Sismológico Nacional.",
 nasa:"Datos e imágenes NASA/JPL con crédito. La foto del día puede tener derechos de su autor; se muestra el crédito que NASA publica.",
+incendios:"Focos de calor detectados por los satélites VIIRS de NASA FIRMS (LANCE/EOSDIS), consultados por el servidor seguro de la app para no exponer la llave del dueño. Un foco no siempre es incendio confirmado.",
 casos:"El veredicto cruza hora, lugar aproximado, dirección, clima y objetos calculados (satélites, Luna, planetas, lluvias de meteoros). Porcentaje = qué tan bien encaja la explicación, no certeza absoluta. Sin explicación todavía ≠ extraterrestre: significa que faltan pruebas."};
 function why(k){alert("¿Por qué crees eso?\n\n"+(WHY[k]||"Dato público con fuente y crédito en la sección Fuentes."))}
 /* ---------- cielo: Sol, Luna, planetas (cálculo aproximado honesto) ---------- */
@@ -286,7 +287,8 @@ SCREENS.mapa=banner(IMG.iss,"🛰️ Mapa orbital vivo","Órbitas calculadas en 
 <button class="btn alt" data-layer="gibs">🌎 Satélite GOES</button>
 <button class="btn alt" data-layer="planes">✈️ Aviones</button>
 <button class="btn alt" data-layer="ships">🚢 Barcos</button>
-<button class="btn alt" data-layer="quakes">🌐 Sismos</button></div>
+<button class="btn alt" data-layer="quakes">🌐 Sismos</button>
+<button class="btn alt" data-layer="fires">🔥 Incendios</button></div>
 <div id="map" aria-label="Mapa de Tampico, Ciudad Madero y Altamira"></div>
 <p class="small mut">Mapa © colaboradores de OpenStreetMap · Satélites: CelesTrak (cálculo SGP4) · Radar: RainViewer · GOES: NASA GIBS/ESDIS · Sismos: USGS</p>
 <label>⏪ Rebobinar / adelantar el cielo: <b id="timeLbl">ahora</b></label>
@@ -431,7 +433,7 @@ mod("🌀 Tormenta y norte: qué hacer",`<p>El «norte» es viento frío fuerte 
 mod("🌡️ Calor extremo y Ruta Fresca",`<p>Con calor fuerte: sombra, agua y pausas. <b>Ruta Fresca</b>: camina por el lado sombreado de la calle, evita asfalto abierto entre 12 y 5 pm y busca árboles. Mapa de sombra calle por calle: ${PC} hasta validar datos de arbolado público.</p>`,PC)+
 mod("🌊 Oleaje, mareas y playa segura",`<p id="marineTxt">Cargando oleaje público de Open-Meteo Marine…</p><p>Bandera y cierre de playa los decide la autoridad local: ${PC} en la app. Corrientes de retorno: si te jala, nada paralelo a la playa y pide ayuda.</p>`,LIVE)+
 mod("🏠 Inundación antes / después",`<p>Compara tu colonia con imágenes públicas Sentinel/Landsat (NASA GIBS/Worldview) de fechas distintas. Días con nubes salen nublados: es foto de pasada, no en vivo.</p><p><a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Worldview ↗</a> · <a href="http://www.atlasnacionalderiesgos.gob.mx/archivo/info_basica_municipal.html" target="_blank" rel="noopener">Atlas de Riesgos ↗</a></p>`,PC)+
-mod("🔥 Incendios (FIRMS)",`<p>Incendios detectados por satélite: NASA FIRMS requiere llave gratuita propia del dueño, así que en v1 va como enlace oficial y datos ${OFF} hasta registrar la llave. Nunca se inventan focos.</p><p><a href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener">Mapa FIRMS de NASA ↗</a></p>`,OFF)+
+mod("🔥 Incendios por satélite (NASA FIRMS)",`<div id="firesList">Consultando focos de calor VIIRS de hoy y ayer en Tampico, Madero y Altamira…</div><p class="small mut">Datos: NASA FIRMS / LANCE (NASA EOSDIS), vía servidor seguro de la app. Un foco de calor no siempre es incendio confirmado: puede ser quema controlada o industria. Si ves fuego real, llama al 911. <a href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener">Mapa oficial FIRMS ↗</a></p><div class="row"><button class="btn alt" data-go="mapa">Ver focos en el mapa</button></div>`,LIVE)+
 mod("😮‍💨 Calidad del aire",`<p id="airTxt">Cargando aire público…</p>`,LIVE)+
 mod("⚓ Puerto, pescadores y lagunas vivas",`<p>Viento y oleaje arriba sirven para decidir salida al mar; la capitanía manda. Nivel de lagunas y compuertas: ${PC} hasta validar fuente pública oficial. Sargazo y manglar: foto ciudadana con fecha ayuda; predicción de llegada ${PC}.</p>`,PC)+
 mod("🌐 Sismos cercanos",`<div id="quakeList">Cargando USGS…</div><p class="small mut">Crédito: U.S. Geological Survey. Referencia oficial en México: Servicio Sismológico Nacional.</p>`,LIVE);
@@ -634,6 +636,28 @@ async function loadQuakes(){
   $("#quakeList").innerHTML=state.quakes.length?state.quakes.map(x=>`<p>🌐 <b>M ${x.mag}</b> · ${esc(x.place)} · a ~${x.dist} km · ${fmtTime(new Date(x.time))}</p>`).join(""):"Sin sismos reportados hoy en el feed.";
  }catch(e){$("#quakeList").innerHTML=`USGS no respondió ahorita. ${PC}`}
 }
+/* ---------- incendios NASA FIRMS vía servidor seguro (la llave nunca va en la app) ---------- */
+async function loadFires(){
+ const box=$("#firesList");
+ try{
+  const r=await fetch(SB_URL+"/functions/v1/ojo-firms",{headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!d||!d.ok)throw new Error((d&&d.error)||("http "+r.status));
+  state.fires=d.focos||[];
+  if(box)box.innerHTML=state.fires.length
+   ?`<p><b>🔥 ${state.fires.length} foco${state.fires.length===1?"":"s"} de calor</b> detectado${state.fires.length===1?"":"s"} por satélite (hoy y ayer, más cercano primero):</p>`+state.fires.slice(0,8).map(f=>`<p>🔥 a ~${f.distKm} km de Tampico · ${esc(f.fecha)} ${esc(f.horaUTC)} UTC · satélite ${esc(f.satelite)}${f.confianza?` · confianza ${esc(f.confianza)}`:""}</p>`).join("")
+   :"<p><b>✅ Sin incendios detectados ahorita</b> en Tampico, Ciudad Madero y Altamira (hoy y ayer, satélites VIIRS).</p>";
+  drawFireMarkers();
+ }catch(e){
+  state.fires=null;
+  if(box)box.innerHTML=`<p>🔥 Capa de incendios <b>conectando</b>: el servidor seguro todavía no responde esta capa. No se inventan focos. Mientras, el mapa oficial: <a href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener">NASA FIRMS ↗</a></p>`;
+ }
+}
+function drawFireMarkers(){
+ if(!state.map||typeof L==="undefined"||!state.layers.fires||!state.fires)return;
+ state.layers.fires.clearLayers();
+ state.fires.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:8,color:"#ff7a1a",weight:3,fillColor:"#ffb347",fillOpacity:.85}).addTo(state.layers.fires).bindPopup(`🔥 Foco de calor NASA FIRMS<br>${esc(f.fecha)} ${esc(f.horaUTC)} UTC · satélite ${esc(f.satelite)}<br>a ~${f.distKm} km de Tampico. No siempre es incendio confirmado.`));
+}
 /* ---------- mapa ---------- */
 function initMap(){
  if(state.map){setTimeout(()=>state.map.invalidateSize(),80);return}
@@ -641,7 +665,7 @@ function initMap(){
  state.map=L.map("map",{zoomControl:true}).setView([22.27,-97.85],10);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(state.map);
  [["Tampico",22.2167,-97.85],["Ciudad Madero · Playa Miramar",22.27,-97.79],["Altamira",22.39,-97.93],["Puente Tampico",22.20,-97.87]].forEach(c=>L.marker([c[1],c[2]]).addTo(state.map).bindPopup(c[0]));
- state.layers.sats=L.layerGroup().addTo(state.map);state.layers.starlink=L.layerGroup();state.layers.planes=L.layerGroup();state.layers.ships=L.layerGroup();state.layers.quakes=L.layerGroup();
+ state.layers.sats=L.layerGroup().addTo(state.map);state.layers.starlink=L.layerGroup();state.layers.planes=L.layerGroup();state.layers.ships=L.layerGroup();state.layers.quakes=L.layerGroup();state.layers.fires=L.layerGroup();drawFireMarkers();
  updateSatMarkers();
 }
 function updateSatMarkers(){
@@ -674,6 +698,7 @@ document.addEventListener("click",async e=>{
    vs.forEach(v=>{const la=v.lat??v.latitude,lo=v.lon??v.longitude;if(la&&lo){L.marker([la,lo]).addTo(state.layers.ships).bindPopup(`🚢 ${esc(v.name||"Barco")} · AIS público · Open Waters`);n++}});
    toggle(state.layers.ships);toast(n?`🚢 ${n} barcos AIS públicos`:"Sin cobertura AIS ahorita en la zona (no se inventan barcos)");
   }catch(err){alert("Barcos por conectar\n\nLa fuente AIS pública no respondió o no hay receptor cerca de Tampico/Altamira. No se inventan barcos.")}}
+ if(k==="fires"){if(!state.fires)await loadFires();drawFireMarkers();toggle(state.layers.fires);toast(state.fires&&state.fires.length?`🔥 ${state.fires.length} focos de calor · NASA FIRMS`:"Sin incendios detectados ahorita · NASA FIRMS")}
  if(k==="quakes"){state.layers.quakes.clearLayers();state.quakes.forEach(q=>L.circleMarker([q.lat,q.lon],{radius:6+q.mag*2,color:"#ff6b6b"}).addTo(state.layers.quakes).bindPopup(`M ${q.mag} · ${esc(q.place)}`));toggle(state.layers.quakes)}
 });
 $("#timeRange").addEventListener("input",e=>{state.timeOffsetH=parseFloat(e.target.value);$("#timeLbl").textContent=state.timeOffsetH===0?"ahora":(state.timeOffsetH>0?"+":"")+state.timeOffsetH+" h";updateSatMarkers()});
@@ -979,10 +1004,10 @@ function applyCfg(){const a=state.cfg.anuncio;$("#anuncioCard").style.display=a?
 /* ---------- estrellas de fondo y arranque ---------- */
 (function(){const cv=$("#stars"),x=cv.getContext("2d");function draw(){cv.width=innerWidth;cv.height=innerHeight;x.clearRect(0,0,cv.width,cv.height);
  for(let i=0;i<170;i++){x.fillStyle=`rgba(255,255,255,${.25+Math.random()*.75})`;x.beginPath();x.arc(Math.random()*cv.width,Math.random()*cv.height,Math.random()*1.6,0,7);x.fill()}}draw();addEventListener("resize",draw)})();
-$("#footVer").textContent="v1.2 GRATIS · "+new Date().toLocaleDateString("es-MX");
+$("#footVer").textContent="v1.3 GRATIS · "+new Date().toLocaleDateString("es-MX");
 applyCfg();renderMissions();renderPassport();renderSky();renderAsombro();latidoServidor();cargarConfigServidor();
 $("#caseWhen").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
-loadWeather();loadSats();loadQuakes();loadNASA();
+loadWeather();loadSats();loadQuakes();loadNASA();loadFires();
 (function(){const t=new Date(Date.now()-50*60000);t.setMinutes(Math.floor(t.getMinutes()/10)*10,0,0);const ts=t.toISOString().replace(/\.\d+Z$/,"Z");
 const gi=$("#goesImg");if(gi){gi.src=`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_GeoColor/default/${ts}/GoogleMapsCompatible_Level7/7/55/29.png`;
 gi.onerror=()=>{gi.alt="Imagen GOES no cargó ahorita (por confirmar)";gi.style.display="none"}}})();

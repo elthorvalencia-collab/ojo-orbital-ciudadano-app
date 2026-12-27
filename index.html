@@ -98,7 +98,7 @@ footer{color:var(--mut);text-align:center;font-size:.86rem;padding:26px 10px 6px
 <div id="bg" aria-hidden="true"></div><canvas id="stars" aria-hidden="true"></canvas>
 <header class="top">
   <button class="pillbtn" id="btnBack" aria-label="Volver">‹ Volver</button>
-  <div class="ttl"><b>🛰️ OJO ORBITAL CIUDADANO</b><span>El observatorio orbital del barrio · v1.1 MEGA</span></div>
+  <div class="ttl"><b>🛰️ OJO ORBITAL CIUDADANO</b><span>El observatorio orbital del barrio · v1.2 GRATIS</span></div>
   <button class="pillbtn gold" data-go="dueno">👑 Dueño</button>
 </header>
 <main id="main">
@@ -142,12 +142,12 @@ footer{color:var(--mut);text-align:center;font-size:.86rem;padding:26px 10px 6px
   <div class="grid" id="catGrid"></div>
   <div class="card">
     <h3>👑 Soy el dueño</h3>
-    <p class="small mut">Panel privado de Héctor Valencia con PIN y pase libre total. Si eres Héctor, entra aquí y crea tu PIN la primera vez (no lo mandes por chat).</p>
+    <p class="small mut">Panel privado de Héctor Valencia con PIN y control total. Si eres Héctor, entra aquí y crea tu PIN la primera vez (no lo mandes por chat).</p>
     <button class="btn gold big" data-go="dueno">👑 Soy el dueño</button>
   </div>
 </section>
 <div id="screens"></div>
-<footer>© 2026 Héctor Valencia · Ojo Orbital Ciudadano v1.1 MEGA<br>Datos públicos con fuente y crédito. Lo no confirmado va «por confirmar».<br><span id="footVer"></span></footer>
+<footer>© 2026 Héctor Valencia · Ojo Orbital Ciudadano v1.2 GRATIS<br>Datos públicos con fuente y crédito. Lo no confirmado va «por confirmar».<br><span id="footVer"></span></footer>
 </main>
 <nav class="bottom" aria-label="Menú principal">
   <button data-go="inicio" class="on"><span class="ic">🏠</span>Inicio</button>
@@ -161,12 +161,12 @@ footer{color:var(--mut);text-align:center;font-size:.86rem;padding:26px 10px 6px
 <script src="https://unpkg.com/satellite.js@5.0.0/dist/satellite.min.js"></script>
 <script>
 "use strict";
-/* ============ OJO ORBITAL CIUDADANO v1.1 MEGA · servidor encendido — © 2026 Héctor Valencia ============ */
+/* ============ OJO ORBITAL CIUDADANO v1.2 GRATIS · servidor encendido — © 2026 Héctor Valencia ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem("ojo_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ojo_"+k,JSON.stringify(v))}catch(e){}}};
-const state={lat:22.2167,lon:-97.85,locName:"Tampico (por defecto)",weather:null,air:null,marine:null,sats:[],satrecs:{},planes:[],quakes:[],cases:LS.get("cases",[]),points:LS.get("points",0),stamps:LS.get("stamps",[]),missions:LS.get("missions",{}),cfg:LS.get("cfg",{anuncio:"",precios:{gratis:0,vecino:29,familia:49,escuela:149},pago:"por confirmar"}),visits:LS.get("visits",0)+1,lang:LS.get("lang","es"),timeOffsetH:0,map:null,layers:{},markers:{},adopted:LS.get("adopted",null),star:LS.get("star",null),capsule:LS.get("capsule",null),forecastGame:LS.get("forecastGame",[]),horizon:LS.get("horizon",null)};
+const state={lat:22.2167,lon:-97.85,locName:"Tampico (por defecto)",weather:null,air:null,marine:null,sats:[],satrecs:{},planes:[],quakes:[],cases:LS.get("cases",[]),points:LS.get("points",0),stamps:LS.get("stamps",[]),missions:LS.get("missions",{}),cfg:{anuncio:(LS.get("cfg",{})||{}).anuncio||""},visits:LS.get("visits",0)+1,lang:LS.get("lang","es"),timeOffsetH:0,map:null,layers:{},markers:{},adopted:LS.get("adopted",null),star:LS.get("star",null),capsule:LS.get("capsule",null),forecastGame:LS.get("forecastGame",[]),horizon:LS.get("horizon",null)};
 LS.set("visits",state.visits);
-/* ---------- SERVIDOR COMPARTIDO v1.1 (tablas ojo_*) ----------
+/* ---------- SERVIDOR COMPARTIDO v1.2 (tablas ojo_*) ----------
    Mismo servidor Supabase ya existente de Héctor (consentidogs), tablas
    ojo_* propias: no se mezcla con ninguna otra app. La clave de abajo es
    la clave PUBLICABLE (va en la app, no es secreta): el servidor solo deja
@@ -197,7 +197,7 @@ async function latidoServidor(){
 }
 async function cargarConfigServidor(){
   try{const cfg=await sbRpc("ojo_config_publica",{});
-    if(cfg&&cfg.precios){state.cfg={anuncio:cfg.anuncio||"",precios:cfg.precios,pago:cfg.pago||"por confirmar"};
+    if(cfg){state.cfg={anuncio:cfg.anuncio||""};
       LS.set("cfg",state.cfg);applyCfg();}
   }catch(e){serverOk=false}
 }
@@ -227,7 +227,7 @@ $("#btnBack").onclick=()=>{if(navStack.length>1){navStack.pop();go(navStack[navS
 window.addEventListener("popstate",()=>{const id=location.hash.replace("#","");if(id&&$("#scr-"+id))go(id)});
 const WHY={clima:"Clima de Open-Meteo.com (datos públicos CC BY 4.0): modelo numérico actualizado cada hora para tu zona. Es pronóstico, no medición de tu calle. Avisos oficiales: SMN/CONAGUA.",
 satelites:"Posición calculada en tu celular con el modelo SGP4 desde datos orbitales públicos de CelesTrak (gobierno de EE. UU.). No es GPS en vivo del satélite: es cálculo preciso de su órbita, actualizado con datos de horas o días.",
-aviones:"Aviones por señal pública ADS-B vía OpenSky. Su licencia y CORS exigen servidor/proxy para producto en vivo; si no carga, se etiqueta «por conectar» y nunca se inventan aviones.",
+aviones:"Aviones por señal pública ADS-B vía adsb.lol, licencia ODbL 1.0 con crédito. En Android se lee con puente nativo; en web puede bloquearlo el navegador y se etiqueta «por conectar». Nunca se inventan aviones.",
 barcos:"Barcos por señal pública AIS de receptores voluntarios (Open Waters). Si no hay receptor cerca de Tampico/Altamira, puede salir vacío: se dice «sin cobertura ahorita», no se inventan barcos.",
 radar:"Radar de lluvia RainViewer: últimas 2 horas en pasos de 10 minutos, uso personal/comunitario con crédito. No es pronóstico.",
 sismos:"Sismos del Servicio Geológico de EE. UU. (USGS), dominio público, feed actualizado cada minuto. En México la referencia oficial es el Servicio Sismológico Nacional.",
@@ -272,7 +272,7 @@ const CATS=[
 ["archivo","🗂️ Archivo de casos","Expedientes revisables",IMG.iss],
 ["pasaporte","🎖️ Pasaporte Orbital","Sellos, puntos y niveles",IMG.family],
 ["copiloto","🤖 Copiloto orbital","Pregunta por voz o texto",IMG.cover],
-["cuenta","👤 Cuenta y planes","Gratis en prueba",IMG.family],
+["cuenta","👤 Cuenta gratis","Todo gratis para todos",IMG.family],
 ["fuentes","📚 Fuentes y guía","Créditos y cómo se usa",IMG.storm]];
 $("#catGrid").innerHTML=CATS.map(c=>`<button class="cat" data-go="${c[0]}"><img src="${c[3]}" alt="" loading="lazy"><span class="sh"></span><span class="tx"><b>${c[1]}</b><span>${c[2]}</span></span></button>`).join("");
 function banner(img,t,p){return`<div class="banner"><img src="${img}" alt=""><div class="sh"></div><div class="tx"><h2>${t}</h2><p>${p}</p></div></div>`}
@@ -420,8 +420,8 @@ SCREENS.copiloto=banner(IMG.cover,"🤖 Copiloto orbital","Pregunta en simple. R
 <label>Tu pregunta</label><input id="chatIn" placeholder="Ej.: ¿cuándo pasa la estación? ¿va a llover? ¿qué es esa luz?">
 <div class="row"><button class="btn" id="btnChat">Preguntar</button><button class="btn alt" id="btnVoice">🎙️ Hablar</button><button class="btn alt" id="btnSpeakAns">🔊 Escuchar respuesta</button></div>
 <p class="small mut">Asistente local honesto: usa clima, órbitas y guías guardadas en tu celular. No manda tus preguntas a ningún servidor.</p></div>`;
-SCREENS.cuenta=banner(IMG.family,"👤 Cuenta y planes","Lo esencial gratis. Premium accesible cuando el dueño lo encienda.")+`<div id="accountBox"></div>`;
-SCREENS.dueno=banner(IMG.cover,"👑 Panel del dueño","Héctor Valencia · pase libre total de administrador") + `<div id="ownerBox"></div>`;
+SCREENS.cuenta=banner(IMG.family,"👤 Cuenta gratis","Todo gratis para todos, sin planes ni cobros.")+`<div id="accountBox"></div>`;
+SCREENS.dueno=banner(IMG.cover,"👑 Panel del dueño","Héctor Valencia · control total de administrador") + `<div id="ownerBox"></div>`;
 SCREENS.fuentes=banner(IMG.storm,"📚 Fuentes, créditos y guía","Todo dato con su origen. Lo no confirmado: «por confirmar».")+`<div id="fuentesBox"></div>`;
 $("#screens").innerHTML=Object.entries(SCREENS).map(([id,html])=>`<section class="screen" id="scr-${id}">${html}</section>`).join("");
 /* ---------- módulos de contenido honesto ---------- */
@@ -479,7 +479,7 @@ $("#fuentesBox").innerHTML=`<div class="card"><h3>📚 Fuentes y créditos</h3><
 <tr><td>NASA GIBS/ESDIS</td><td>Imágenes GOES/Sentinel/Landsat</td><td>Reconocimiento a NASA GIBS, parte de ESDIS. Foto de pasada, no en vivo.</td></tr>
 <tr><td>NASA/JPL</td><td>Asteroides y foto del día</td><td>Crédito según cada imagen; llave DEMO con límite diario.</td></tr>
 <tr><td>USGS</td><td>Sismos</td><td>Credit: U.S. Geological Survey, dominio público.</td></tr>
-<tr><td>OpenSky / AIS</td><td>Aviones / barcos</td><td>Licencia y cobertura limitadas: por conectar con servidor si no carga.</td></tr>
+<tr><td>adsb.lol / Open Waters AIS</td><td>Aviones / barcos</td><td>Aviones ODbL 1.0 con crédito; barcos según cobertura de receptores. Si no carga, por conectar.</td></tr>
 <tr><td>SMN/CONAGUA/CENAPRED</td><td>Avisos oficiales</td><td>Enlaces oficiales del Gobierno de México; la app no los sustituye.</td></tr></table>
 <p class="small mut">Arte fotorrealista original de portada y secciones: © 2026 Héctor Valencia. No es fotografía real de la estación sobre Tampico; es ilustración cinematográfica. Los datos sí son públicos y reales cuando la fuente responde.</p></div>
 <div class="card"><h3>🧭 Guía rápida</h3><ol class="small">
@@ -662,14 +662,16 @@ document.addEventListener("click",async e=>{
    state.layers.radar=L.tileLayer(`${m.host}${fr.path}/256/{z}/{x}/{y}/2/1_1.png`,{attribution:"Weather data by RainViewer",maxNativeZoom:7,maxZoom:12,opacity:.75});toggle(state.layers.radar);toast("🌧️ Radar RainViewer: últimas 2 h")}catch(err){toast("Radar no respondió: por confirmar")}}}
  if(k==="gibs"){if(state.layers.gibs){toggle(state.layers.gibs)}else{const t=new Date(Date.now()-50*60000);t.setMinutes(Math.floor(t.getMinutes()/10)*10,0,0);const ts=t.toISOString().replace(/\.\d+Z$/,"Z");
    state.layers.gibs=L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/GOES-East_ABI_GeoColor/default/${ts}/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png`,{attribution:"NASA GIBS/ESDIS",maxNativeZoom:7,maxZoom:12,opacity:.85});toggle(state.layers.gibs);toast("🌎 GOES NASA con retraso ~50 min")}}
- if(k==="planes"){try{const d=await fetchJSON(`https://opensky-network.org/api/states/all?lamin=${state.lat-1.2}&lomin=${state.lon-1.2}&lamax=${state.lat+1.2}&lomax=${state.lon+1.2}`,9000);
-   state.planes=(d.states||[]).filter(s=>s[5]&&s[6]);state.layers.planes.clearLayers();
-   state.planes.forEach(s=>L.marker([s[6],s[5]]).addTo(state.layers.planes).bindPopup(`✈️ ${esc(s[1]||"Avión")} · ${Math.round(s[7]||0)} m · señal pública ADS-B OpenSky`));
-   toggle(state.layers.planes);toast(state.planes.length?`✈️ ${state.planes.length} aviones públicos`:"Sin aviones públicos en la zona ahorita");
-  }catch(err){alert("Aviones por conectar\n\nOpenSky exige servidor/proxy y licencia para producto en vivo. No se inventan aviones. El cazador sigue cruzando satélites, Luna y planetas.")}}
+ if(k==="planes"){try{let d;
+   if(window.OjoNative&&OjoNative.planes){d=await new Promise((res,rej)=>{window.__ojoPlanes=(err,txt)=>err?rej(new Error(err)):res(JSON.parse(txt));OjoNative.planes(state.lat,state.lon)});}
+   else d=await fetchJSON(`https://api.adsb.lol/v2/point/${state.lat}/${state.lon}/80`,9000);
+   state.planes=(d.ac||[]).filter(a=>a.lat&&a.lon);state.layers.planes.clearLayers();
+   state.planes.forEach(a=>L.marker([a.lat,a.lon]).addTo(state.layers.planes).bindPopup(`✈️ ${esc((a.flight||"Avión").trim())} ${esc(a.r||"")} · ${a.alt_baro==="ground"?"en tierra":Math.round((a.alt_baro||0)*0.3048)+" m"} · datos adsb.lol (ODbL 1.0)`));
+   toggle(state.layers.planes);toast(state.planes.length?`✈️ ${state.planes.length} aviones públicos · adsb.lol (ODbL)`:"Sin aviones públicos en la zona ahorita · adsb.lol (ODbL)");
+  }catch(err){alert("Aviones por conectar en esta versión web\n\nLa fuente gratuita y legal es adsb.lol (licencia ODbL 1.0, con crédito), pero su API no permite lectura directa desde el navegador. En la app Android se lee con puente nativo. No se inventan aviones.")}}
  if(k==="ships"){try{const d=await fetchJSON(`https://ais.openwaters.io/v1/vessels?bbox=${state.lat-1},${state.lon-1},${state.lat+1},${state.lon+1}`,9000);
    const vs=Array.isArray(d)?d:(d.vessels||[]);state.layers.ships.clearLayers();let n=0;
-   vs.forEach(v=>{const la=v.lat??v.latitude,lo=v.lon??v.longitude;if(la&&lo){L.marker([la,lo]).addTo(state.layers.ships).bindPopup(`🚢 ${esc(v.name||"Barco")} · AIS público`);n++}});
+   vs.forEach(v=>{const la=v.lat??v.latitude,lo=v.lon??v.longitude;if(la&&lo){L.marker([la,lo]).addTo(state.layers.ships).bindPopup(`🚢 ${esc(v.name||"Barco")} · AIS público · Open Waters`);n++}});
    toggle(state.layers.ships);toast(n?`🚢 ${n} barcos AIS públicos`:"Sin cobertura AIS ahorita en la zona (no se inventan barcos)");
   }catch(err){alert("Barcos por conectar\n\nLa fuente AIS pública no respondió o no hay receptor cerca de Tampico/Altamira. No se inventan barcos.")}}
  if(k==="quakes"){state.layers.quakes.clearLayers();state.quakes.forEach(q=>L.circleMarker([q.lat,q.lon],{radius:6+q.mag*2,color:"#ff6b6b"}).addTo(state.layers.quakes).bindPopup(`M ${q.mag} · ${esc(q.place)}`));toggle(state.layers.quakes)}
@@ -705,7 +707,7 @@ function analyzeSky(date,az,alt){
  const showers=[[0,3,"Cuadrántidas"],[3,22,"Líridas"],[4,6,"Eta Acuáridas"],[7,12,"Perseidas"],[9,21,"Oriónidas"],[10,17,"Leónidas"],[11,14,"Gemínidas"]];
  const sh=showers.find(s=>s[0]===date.getMonth()&&Math.abs(s[1]-date.getDate())<=3);
  if(sh)hyps.push({k:"Meteoro",p:72,why:`Cerca del máximo de ${sh[2]}: destello rápido con estela encaja.`});
- hyps.push({k:"Avión",p:state.planes.length?58:34,why:state.planes.length?"Había aviones públicos en la zona; luces que parpadean y sonido encajan.":"Aviones en vivo por conectar (OpenSky exige servidor): no se descarta ni se inventa."});
+ hyps.push({k:"Avión",p:state.planes.length?58:34,why:state.planes.length?"Había aviones públicos en la zona; luces que parpadean y sonido encajan.":"Aviones adsb.lol (ODbL) sin lectura en este momento: no se descarta ni se inventa."});
  hyps.push({k:"Dron / globo",p:30,why:"Luz baja, lenta o que se queda quieta puede ser dron con señal pública o globo. Sin señal captada queda como posibilidad, no certeza."});
  hyps.sort((a,b)=>b.p-a.p);
  const top=hyps[0];const verdict=!top||top.p<45?"sin explicación todavía":top.p>=75?"explicado":"probable";
@@ -888,7 +890,7 @@ function copilot(q){q=q.toLowerCase();const w=state.weather,c=w?w.current:null;
  if(/luz|ovni|platillo|raro|extraterrestre/.test(q))return "Graba en el Cazador con hora y dirección: cruzamos satélites, Luna, planetas y meteoros y damos veredicto con porcentaje. Sin explicación todavía no significa extraterrestre: significa que faltan pruebas.";
  if(/luna|planeta|estrella/.test(q)){const now=new Date(),sm=sunMoon(now),moon=altAz(sm.moon.ra,sm.moon.dec,now,state.lat,state.lon);return `Luna ${moonName(sm.phase)} (${Math.round(sm.phase*100)}%), a ${Math.round(moon.alt)}° hacia ${compass(moon.az)}. Planetas en Cielo profundo.`}
  if(/asombro|noche|salir/.test(q))return `Índice de Asombro ${state.asombro||"calculando"} de 100. ${(state.asombro>=70)?"Buena noche para salir con la familia.":"Revisa nubes y pasos antes de salir."}`;
- if(/dueño|pin|panel|precio|cobrar/.test(q))return "El dueño entra con 👑 Soy el dueño y su PIN. Precios accesibles editables solo por él; todo gratis en prueba y cobro por confirmar.";
+ if(/dueño|pin|panel|precio|cobrar|gratis/.test(q))return "El dueño entra con 👑 Soy el dueño y su PIN. La app es gratis pública para todos: sin planes ni cobros.";
  if(/hola|buenas/.test(q))return "¡Órale, socio! Pregúntame por la estación, la lluvia, la Luna o una luz rara.";
  return "Te respondo desde datos de la app: prueba «¿cuándo pasa la estación?», «¿va a llover?», «¿qué es esa luz?» o «¿cómo está la Luna?»."}
 $("#btnChat").onclick=()=>{const q=$("#chatIn").value.trim();if(!q)return;chatSay("Tú",q);lastAnswer=copilot(q);chatSay("🛰️ Copiloto",lastAnswer);$("#chatIn").value=""};
@@ -896,19 +898,13 @@ $("#btnSpeakAns").onclick=()=>speak(lastAnswer||"Pregúntame algo primero, socio
 $("#btnVoice").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast("Voz a texto no disponible aquí; escribe tu pregunta");
  const r=new SR();r.lang="es-MX";r.onresult=e=>{$("#chatIn").value=e.results[0][0].transcript;$("#btnChat").click()};r.onerror=()=>toast("No te escuché bien; intenta de nuevo");r.start();toast("🎙️ Escuchando…")};
 /* ---------- cuenta y planes ---------- */
-function renderAccount(){const user=LS.get("user",null);const p=state.cfg.precios;
+function renderAccount(){const user=LS.get("user",null);
  $("#accountBox").innerHTML=`<div class="card"><h3>${user?"👤 Hola, "+esc(user.name):"👤 Entrar"}</h3>
  ${user?`<p class="small mut">Cuenta local en este celular. Puntos y sellos se sincronizan a la liga del servidor si entraste con apodo y colonia.</p><button class="btn alt" id="btnLogout">Salir</button>`
  :`<label>Tu nombre</label><input id="accName" placeholder="Ej.: Héctor"><label>PIN local (4-8 números)</label><input id="accPin" type="password" inputmode="numeric" maxlength="8">
  <div class="row"><button class="btn" id="btnLogin">Entrar / crear cuenta local</button><button class="btn alt" id="btnGuest">Entrar como invitado</button></div>`}
  <p class="small mut">Google / Facebook / WhatsApp: <span class="tag off">se encienden al publicar con servidor</span> sin fingir inicio de sesión; el servidor de casos/liga ya está encendido. Lo nuevo de Meta iría en la cuenta nueva con Yahoo; el Gmail no se toca.</p></div>
- <div class="card"><h3>💙 Planes accesibles</h3><table>
- <tr><th>Plan</th><th>Precio</th><th>Incluye</th></tr>
- <tr><td>Gratis</td><td>$${p.gratis}</td><td>Mapa, escudo, cazador y archivo</td></tr>
- <tr><td>Vecino</td><td>$${p.vecino}/mes</td><td>Avisos de pasos y arte orbital</td></tr>
- <tr><td>Familia</td><td>$${p.familia}/mes</td><td>Diplomas, misiones y cápsulas</td></tr>
- <tr><td>Escuela / Negocio</td><td>$${p.escuela}/mes</td><td>Carteles, feria de ciencias y patrocinio local</td></tr></table>
- <p class="small"><b>Todo gratis en prueba.</b> Cobro y transferencia: ${esc(state.cfg.pago)}. El dueño 👑 tiene pase libre total y nunca se paga a sí mismo.</p></div>`;
+ <div class="card"><h3>💙 Gratis para todos</h3><p class="small">Ojo Orbital Ciudadano es <b>gratis público</b>: mapa orbital, Escudo del Golfo, cazador honesto, archivo de casos, científico niño, Pasaporte Orbital y liga de colonias, sin planes ni cobros para nadie.</p></div>`;
  const bl=$("#btnLogin");if(bl)bl.onclick=async()=>{const name=$("#accName").value.trim(),pin=$("#accPin").value.trim();
   if(!name||!/^\d{4,8}$/.test(pin))return toast("Nombre y PIN de 4 a 8 números");
   const prev=LS.get("user",null);const hash=await sha256("ojo-user:"+name.toLowerCase()+":"+pin);
@@ -940,22 +936,17 @@ function renderOwner(){const box=$("#ownerBox");const owner=LS.get("owner",null)
  <label>Tu PIN de dueño</label><input id="ownPin" type="password" inputmode="numeric" maxlength="8">
  <button class="btn gold big" id="btnUnlock">Entrar como dueño</button></div>`;
   $("#btnUnlock").onclick=async()=>{if(await sha256("ojo-owner:"+$("#ownPin").value)===owner.hash){ownerUnlocked=true;ownerPinSession=$("#ownPin").value;renderOwner();toast("👑 Bienvenido, jefe")}else toast("PIN incorrecto")};return}
- const p=state.cfg.precios;
- box.innerHTML=`<div class="card"><h3>👑 Centro del dueño — pase libre total</h3>
+ box.innerHTML=`<div class="card"><h3>👑 Centro del dueño — control total</h3>
  <div class="kpis"><div class="kpi"><b>${state.visits}</b><span>visitas locales</span></div><div class="kpi"><b>${state.cases.length}</b><span>casos locales</span></div><div class="kpi"><b>${state.points}</b><span>puntos</span></div><div class="kpi"><b id="kpiDownloads">…</b><span>descargas APK (GitHub)</span></div><div class="kpi"><b id="kpiConnected">…</b><span>conectados ahora</span></div></div>
  <p class="small mut" id="serverStats">Consultando servidor y descargas reales…</p>
  <label>Anuncio para todos</label><textarea id="cfgAnuncio" rows="2">${esc(state.cfg.anuncio)}</textarea>
- <div class="row"><div style="flex:1;min-width:110px"><label>Vecino $/mes</label><input type="number" id="prVecino" value="${p.vecino}"></div>
- <div style="flex:1;min-width:110px"><label>Familia $/mes</label><input type="number" id="prFamilia" value="${p.familia}"></div>
- <div style="flex:1;min-width:110px"><label>Escuela $/mes</label><input type="number" id="prEscuela" value="${p.escuela}"></div></div>
- <label>Cobro / transferencia</label><input id="cfgPago" value="${esc(state.cfg.pago)}">
  <div class="row"><button class="btn gold" id="btnCfgSave">Guardar ajustes</button><button class="btn alt" data-go="archivo">Moderar casos</button><button class="btn alt" id="btnOwnerLock">Cerrar panel</button></div>
  <h3>Cambiar PIN</h3><label>PIN nuevo (6-8)</label><input id="ownPinNew" type="password" inputmode="numeric" maxlength="8">
  <button class="btn alt" id="btnPinChange">Cambiar PIN</button>
  <p class="small mut">Cartel QR: se genera en la página de descarga con el enlace público real. Servidor ojo_* encendido en el Supabase compartido: casos compartidos, liga, presencia y configuración con tu PIN. Modera casos en Archivo con el panel abierto.</p></div>`;
-  $("#btnCfgSave").onclick=async()=>{state.cfg={anuncio:$("#cfgAnuncio").value.trim(),precios:{gratis:0,vecino:+$("#prVecino").value||0,familia:+$("#prFamilia").value||0,escuela:+$("#prEscuela").value||0},pago:$("#cfgPago").value.trim()||"por confirmar"};
+  $("#btnCfgSave").onclick=async()=>{state.cfg={anuncio:$("#cfgAnuncio").value.trim()};
    LS.set("cfg",state.cfg);applyCfg();
-   try{const ok=await sbRpc("ojo_guardar_config",{p_pin:ownerPinSession,p_anuncio:state.cfg.anuncio,p_precios:state.cfg.precios,p_pago:state.cfg.pago});
+   try{const ok=await sbRpc("ojo_guardar_config",{p_pin:ownerPinSession,p_anuncio:state.cfg.anuncio,p_precios:{gratis:0},p_pago:"gratis"});
      toast(ok?"👑 Ajustes guardados en el servidor para todos":"Guardado local; el servidor no aceptó el PIN");
    }catch(e){serverOk=false;toast("👑 Guardado en tu celular; se sube al volver la conexión")}};
   cargarStatsDueno();
@@ -988,7 +979,7 @@ function applyCfg(){const a=state.cfg.anuncio;$("#anuncioCard").style.display=a?
 /* ---------- estrellas de fondo y arranque ---------- */
 (function(){const cv=$("#stars"),x=cv.getContext("2d");function draw(){cv.width=innerWidth;cv.height=innerHeight;x.clearRect(0,0,cv.width,cv.height);
  for(let i=0;i<170;i++){x.fillStyle=`rgba(255,255,255,${.25+Math.random()*.75})`;x.beginPath();x.arc(Math.random()*cv.width,Math.random()*cv.height,Math.random()*1.6,0,7);x.fill()}}draw();addEventListener("resize",draw)})();
-$("#footVer").textContent="v1.1 MEGA · "+new Date().toLocaleDateString("es-MX");
+$("#footVer").textContent="v1.2 GRATIS · "+new Date().toLocaleDateString("es-MX");
 applyCfg();renderMissions();renderPassport();renderSky();renderAsombro();latidoServidor();cargarConfigServidor();
 $("#caseWhen").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
 loadWeather();loadSats();loadQuakes();loadNASA();

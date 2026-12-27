@@ -17,3 +17,4 @@
 Arte de portada/secciones: ilustración fotorrealista original © 2026 Héctor
 Valencia (no es fotografía real de la estación sobre Tampico).
 | Supabase compartido (consentidogs) | Casos compartidos, liga, presencia, configuración | Servidor propio de Héctor, tablas ojo_* | Solo funciones validadas; zona aproximada, sin datos personales; dueño ve totales con PIN. |
+- Incendios: NASA FIRMS / LANCE (NASA EOSDIS), focos de calor VIIRS Suomi-NPP y NOAA-20 casi en tiempo real, consultados por la función servidor `ojo-firms`. La MAP_KEY gratuita del dueño vive solo como secreto del servidor (`FIRMS_MAP_KEY`), nunca en la app ni en este repo. Un foco de calor no siempre es incendio confirmado.

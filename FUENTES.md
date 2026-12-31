@@ -18,3 +18,7 @@ Arte de portada/secciones: ilustración fotorrealista original © 2026 Héctor
 Valencia (no es fotografía real de la estación sobre Tampico).
 | Supabase compartido (consentidogs) | Casos compartidos, liga, presencia, configuración | Servidor propio de Héctor, tablas ojo_* | Solo funciones validadas; zona aproximada, sin datos personales; dueño ve totales con PIN. |
 - Incendios: NASA FIRMS / LANCE (NASA EOSDIS), focos de calor VIIRS Suomi-NPP y NOAA-20 casi en tiempo real, consultados por la función servidor `ojo-firms`. La MAP_KEY gratuita del dueño vive solo como secreto del servidor (`FIRMS_MAP_KEY`), nunca en la app ni en este repo. Un foco de calor no siempre es incendio confirmado.
+
+- Aviones: adsb.lol (ODbL 1.0) vía función servidor `ojo-aviones`, caché 60 s.
+- Barcos: Open Waters AIS, gratis no comercial, crédito por fuente; sin cobertura confirmada hoy en Tampico/Altamira (verificado 2026-12-30: 0 barcos en la zona; la fuente sí responde en otras zonas).
+- QR de tarjetas: QRCode.js (MIT) incluido en la app, genera el QR en el celular sin internet.
